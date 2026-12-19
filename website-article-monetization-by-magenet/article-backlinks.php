@@ -4,7 +4,7 @@
  * Description: Enables you to monetize your site through the content placement. This plugin automatically creates a new webpage on your site and place third-party content there. Article Plugin is a hassle-free tool that helps you earn more with your website.
  * Author URI:  https://www.magenet.com/
  * Author:      MageNet.com
- * Version:     1.0.12
+ * Version:     1.0.13
  * Text Domain: website-article-monetization-by-magenet
  *
  * License:         GPL-2.0+

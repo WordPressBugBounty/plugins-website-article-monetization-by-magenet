@@ -2,7 +2,7 @@
 Contributors: MageNet
 Tags: website monetization, advertising, contextual ads, earn money online, contextual advertising, text ads, sell ads
 Requires at least: 4.9 or higher
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 5.2.4
 Stable tag: trunk
 License: GPLv2 or later
@@ -71,6 +71,9 @@ MageNet will index all your added sites in the same way as Google does. It will 
 3. "Your key" menu
 
 == Changelog ==
+
+= 1.0.13 =
+* Bug fixes
 
 = 1.0.12 =
 

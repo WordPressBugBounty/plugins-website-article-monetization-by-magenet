@@ -53,13 +53,21 @@ function abp_uninstall() {
 
 function abp_deactivate() {
 	$abp_auth_key = get_option( 'abp_auth_key', '' );
-	if ( ! empty( $abp_auth_key ) && strlen( $abp_auth_key ) === 32 && abp_exist_api() ) {
-		Requests::post( ABP_MAGENET_API_URL . '/article/deactivate_plugin', array(), array(
-				'auth_key' => $abp_auth_key,
-				'host'     => ABP_HOST_SITE
-			)
-		);
+	if ( ! is_string( $abp_auth_key ) || strlen( $abp_auth_key ) !== 32 ) {
+		return;
 	}
+
+	// A failed MageNet notification must not prevent local deactivation.
+	wp_remote_post(
+		ABP_MAGENET_API_URL . '/article/deactivate_plugin',
+		array(
+			'timeout' => 5,
+			'body'    => array(
+				'auth_key' => $abp_auth_key,
+				'host'     => ABP_HOST_SITE,
+			),
+		)
+	);
 }
 
 add_action( 'upgrader_process_complete', 'wp_upe_upgrade_completed', 10, 2 );
